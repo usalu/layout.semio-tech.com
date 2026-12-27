@@ -1,0 +1,13 @@
+{
+  "schema": "semio.plugin.component-receipt/v1",
+  "pluginId": "layout",
+  "packageId": "semio:layout",
+  "profile": "release",
+  "target": "wasm32-wasip2",
+  "wasmSha256": "0f810c89c2369cfd9ad5a5db780fc3344ec9748dd7c101cbf81e043305e7325d",
+  "wasmBytes": 219599138,
+  "semanticDescriptorSha256": "9499f80beb4c6175f268d3b38df9a28d3b62d11205fde11e91c9b48df3d77419",
+  "toolchain": "rustc 1.99.0-nightly (9f36de775bc636c8e88c31a173c2bcb6995956a0)",
+  "sourceTreeDigest": "0a6ff870629ce11f8587ca6caffe63373e67b18627caee4787d92716be0b2075",
+  "provenanceSha256": "585e70ab7b6a0e15450a74f01c51d5505cadc2774967908c5c5e66fe330d8d12"
+}
