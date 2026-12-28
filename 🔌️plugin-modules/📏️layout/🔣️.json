@@ -671,7 +671,7 @@
   "descriptorVersion": 1,
   "execution": "isolated",
   "executionProtocol": {
-    "appChannelVersion": 27
+    "appChannelVersion": 28
   },
   "manifest": {
     "apps": [
@@ -6443,6 +6443,128 @@
           },
           {
             "args": [],
+            "category": "document",
+            "iconId": "eye",
+            "id": "nextPage",
+            "inPalette": true,
+            "keybindings": [
+              {
+                "chord": "mod+shift+arrowdown"
+              }
+            ],
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Nächste Seite",
+                "en": "Next Page"
+              },
+              "reuse": {
+                "de": "Nächste Seite",
+                "en": "Next Page"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Zeigt die nächste Seite in diesem Fenster.",
+                  "en": "Shows the next page in this window."
+                },
+                "reuse": {
+                  "de": "Zeigt die nächste Seite in diesem Fenster.",
+                  "en": "Shows the next page in this window."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "eye",
+            "id": "previousPage",
+            "inPalette": true,
+            "keybindings": [
+              {
+                "chord": "mod+shift+arrowup"
+              }
+            ],
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Vorherige Seite",
+                "en": "Previous Page"
+              },
+              "reuse": {
+                "de": "Vorherige Seite",
+                "en": "Previous Page"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Zeigt die vorherige Seite in diesem Fenster.",
+                  "en": "Shows the previous page in this window."
+                },
+                "reuse": {
+                  "de": "Zeigt die vorherige Seite in diesem Fenster.",
+                  "en": "Shows the previous page in this window."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
             "category": "selection",
             "iconId": "eye",
             "id": "leaveGroup",
@@ -7158,6 +7280,78 @@
                     }
                   ]
                 }
+              },
+              {
+                "default": "automatic",
+                "id": "target",
+                "label": {
+                  "native": {
+                    "de": "Bezug",
+                    "en": "Align To"
+                  },
+                  "reuse": {
+                    "de": "Bezug",
+                    "en": "Align To"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Automatisch",
+                          "en": "Automatic"
+                        },
+                        "reuse": {
+                          "de": "Automatisch",
+                          "en": "Automatic"
+                        }
+                      },
+                      "value": "automatic"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Auswahl",
+                          "en": "Selection"
+                        },
+                        "reuse": {
+                          "de": "Auswahl",
+                          "en": "Selection"
+                        }
+                      },
+                      "value": "selection"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Seite",
+                          "en": "Page"
+                        },
+                        "reuse": {
+                          "de": "Seite",
+                          "en": "Page"
+                        }
+                      },
+                      "value": "page"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Seitenränder",
+                          "en": "Page Margins"
+                        },
+                        "reuse": {
+                          "de": "Seitenränder",
+                          "en": "Page Margins"
+                        }
+                      },
+                      "value": "margins"
+                    }
+                  ]
+                }
               }
             ],
             "category": "selection",
@@ -7179,12 +7373,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Richtet die ausgewählten Rahmen aneinander aus, oder einen Rahmen an seiner Seite.",
-                  "en": "Aligns the selected frames to each other, or one frame to its page."
+                  "de": "Richtet ausgewählte Rahmen an der Auswahl, der Seite oder den Seitenrändern aus.",
+                  "en": "Aligns selected frames to the selection, page or page margins."
                 },
                 "reuse": {
-                  "de": "Richtet die ausgewählten Rahmen aneinander aus, oder einen Rahmen an seiner Seite.",
-                  "en": "Aligns the selected frames to each other, or one frame to its page."
+                  "de": "Richtet ausgewählte Rahmen an der Auswahl, der Seite oder den Seitenrändern aus.",
+                  "en": "Aligns selected frames to the selection, page or page margins."
                 }
               },
               "effects": {
@@ -9954,6 +10148,19 @@
             }
           },
           {
+            "code": "layout.arrange.invalid-margins",
+            "label": {
+              "native": {
+                "de": "Passe die Seitenränder so an, dass sie eine Fläche umschliessen, bevor du daran ausrichtest.",
+                "en": "Adjust the page margins so they enclose an area before aligning to them."
+              },
+              "reuse": {
+                "de": "Passe die Seitenränder so an, dass sie eine Fläche umschliessen, bevor du daran ausrichtest.",
+                "en": "Adjust the page margins so they enclose an area before aligning to them."
+              }
+            }
+          },
+          {
             "code": "layout.arrange.distribute-three",
             "label": {
               "native": {
@@ -10568,6 +10775,20 @@
               "controllerId": "s.layout.layout@1/*#editor"
             },
             "keys": "backspace"
+          },
+          {
+            "action": {
+              "action": "nextPage",
+              "controllerId": "s.layout.layout@1/*#editor"
+            },
+            "keys": "mod+shift+arrowdown"
+          },
+          {
+            "action": {
+              "action": "previousPage",
+              "controllerId": "s.layout.layout@1/*#editor"
+            },
+            "keys": "mod+shift+arrowup"
           },
           {
             "action": {
@@ -13367,6 +13588,26 @@
     ],
     "commands": [],
     "examples": [
+      {
+        "artifactJson": "semio layout.layout.dsl v1\nschema=layout.layout name=\"Untitled Layout\" grid=baseline-grid=12 baseline-offset=0 snap-to-baseline=false paragraph-styles=[ { id=paragraph.body name=Body font-family=\"Layout Sans\" font-size=12 font-weight=400 leading=14.4 tracking=0 alignment=left } ] character-styles=[ ] stories=[ ] links=[ ] parent-pages=[ ] spreads=[ { id=spread-1 name=\"Spread 1\" page-ids=[ page-1 ] } ] pages=[ { id=page-1 name=\"Page 1\" spread-id=spread-1 width=595 height=842\nmargins {\n  top=36 right=36 bottom=36 left=36\n}\ncolumns {\n  count=1 gutter=0\n}\nlayer-ids=[ layer-1 ]\nframes {\n}\nguides [x:NUM y:NUM width:NUM height:NUM] {\n}\nlayers [id:TEXT name:TEXT visible:BOOL locked:BOOL object-ids:LIST] {\n  layer-1 Content true false [ ]\n}\noverrides [object-id:REF bounds:BLOCK visible:BOOL locked:BOOL] {\n}\ngroups [id:TEXT name:TEXT parent-id:TEXT frame-ids:LIST] {\n} }\n]\n",
+        "dialect": {
+          "artifactKind": "s.layout.layout",
+          "standard": "1",
+          "subset": "*"
+        },
+        "iconId": "file",
+        "id": "blank",
+        "label": {
+          "native": {
+            "de": "Leeres Layout",
+            "en": "Blank Layout"
+          },
+          "reuse": {
+            "de": "Leeres Layout",
+            "en": "Blank Layout"
+          }
+        }
+      },
       {
         "artifactJson": "semio layout.layout.dsl v1\nschema=layout.layout name=Demo grid=baseline-grid=12 baseline-offset=0 snap-to-baseline=true paragraph-styles=[ { id=paragraph.body name=Body font-family=\"Layout Sans\" font-size=12 font-weight=400 leading=14.4 tracking=0 alignment=left } ] character-styles=[ ] stories=[ { id=story-1 content=\"Hello layout\"\nstyle-runs [start:UINT end:UINT paragraph-style-id:REF character-style-id:REF] {\n} }\n] links=[ { id=link-missing path=assets/missing.png hash=\"sha256:missing\" width=100 height=100 dpi=300 state=missing artifact-kind=\"\" artifact-ref=\"\" } ] parent-pages=[ { id=parent-1 name=Master width=400 height=500 layer-ids=[ layer-parent ]\nframes {\n  rect id=frame-inherited layer-id=layer-parent stroke=0.4000000059604645,0.5,0.699999988079071,0.800000011920929\n  bounds {\n    x=50 y=50 width=100 height=80 rotation=0\n  }\n}\nlayers [id:TEXT name:TEXT visible:BOOL locked:BOOL object-ids:LIST] {\n  layer-parent Master true false [ frame-inherited ]\n} }\n] spreads=[ { id=spread-1 name=\"Spread 1\" page-ids=[ page-1 page-2 ] } ] pages=[ { id=page-1 name=\"Page 1\" spread-id=spread-1 parent-page-id=parent-1 width=400 height=500\nmargins {\n  top=0 right=0 bottom=0 left=0\n}\ncolumns {\n  count=1 gutter=0\n}\nlayer-ids=[ layer-1 ]\nframes {\n  text id=frame-text-1 layer-id=layer-1 story-id=story-1 columns=1 wrap-mode=box\n  bounds {\n    x=156 y=220 width=80 height=40 rotation=0\n  }\n  inset {\n    x=0 y=0 width=80 height=40\n  }\n  image id=frame-image-1 layer-id=layer-1 link-id=link-missing\n  bounds {\n    x=136 y=435 width=60 height=40 rotation=0\n  }\n  rect id=frame-1 layer-id=layer-1 fill=1,1,1,1\n  bounds {\n    x=10 y=10 width=40 height=40 rotation=0\n  }\n}\nguides [x:NUM y:NUM width:NUM height:NUM] {\n}\nlayers [id:TEXT name:TEXT visible:BOOL locked:BOOL object-ids:LIST] {\n  layer-1 Content true false [ frame-text-1 frame-image-1 frame-1 ]\n}\noverrides [object-id:REF bounds:BLOCK visible:BOOL locked:BOOL] {\n}\ngroups [id:TEXT name:TEXT parent-id:TEXT frame-ids:LIST] {\n} }\n{ id=page-2 name=\"Page 2\" spread-id=spread-1 width=400 height=500\nmargins {\n  top=0 right=0 bottom=0 left=0\n}\ncolumns {\n  count=1 gutter=0\n}\nlayer-ids=[ ]\nframes {\n}\nguides [x:NUM y:NUM width:NUM height:NUM] {\n}\nlayers [id:TEXT name:TEXT visible:BOOL locked:BOOL object-ids:LIST] {\n}\noverrides [object-id:REF bounds:BLOCK visible:BOOL locked:BOOL] {\n}\ngroups [id:TEXT name:TEXT parent-id:TEXT frame-ids:LIST] {\n} }\n]\n",
         "dialect": {
